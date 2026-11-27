@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teach-Back — Learn by Teaching Rihin | Active AI Learning Platform</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased flex flex-col min-h-screen selection:bg-light-primary/20 selection:text-light-primary">
+
+  <!-- Universal Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl h-16 flex items-center justify-between gap-md">
+      <!-- Logo -->
+      <a href="teach_back_landing.html" class="flex items-center gap-sm shrink-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+        <span class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">school</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-mint-bg tracking-tight" data-i18n="brand">Teach-Back</span>
+          <span class="font-label text-[11px] text-light-on-surface-variant hidden sm:inline" data-i18n="brand_sub">Learn by Teaching Rihin</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-md lg:gap-lg font-label text-label-lg text-light-on-surface-variant">
+        <a href="teach_back_landing.html" class="hover:text-light-primary transition-colors" data-i18n="nav_home">Home</a>
+        <a href="curriculum_library.html" class="hover:text-light-primary transition-colors" data-i18n="nav_curriculum">Curriculum</a>
+        <a href="about_sdg.html" class="hover:text-light-primary transition-colors" data-i18n="nav_sdg">Mission & SDG 4</a>
+        <a href="student_dashboard.html" class="hover:text-light-primary transition-colors" data-i18n="nav_student">Student Portal</a>
+        <a href="teacher_dashboard.html" class="hover:text-light-primary transition-colors" data-i18n="nav_teacher">Teacher Portal</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-xs sm:gap-sm">
+        <!-- Low-Data Toggle -->
+        <button id="lowDataBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-sm py-xs min-h-[40px] rounded-lg bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container transition-colors" title="Low-Data Mode for 2G/3G connections">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">data_saver_on</span>
+          <span class="hidden sm:inline" data-i18n="low_data">Low-Data</span>
+        </button>
+
+        <!-- Language Toggle -->
+        <button id="langBtn" type="button" class="inline-flex items-center gap-xs px-sm py-xs min-h-[40px] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary hover:bg-light-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">translate</span>
+          <span id="langLabel">বাংলা</span>
+        </button>
+
+        <!-- Sign In Link -->
+        <a href="sign_in_sign_up.html" class="hidden sm:inline-flex items-center px-md py-xs min-h-[40px] rounded-lg border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors" data-i18n="nav_signin">
+          Sign In
+        </a>
+
+        <!-- Primary CTA Button -->
+        <a href="topic_picker.html" class="inline-flex items-center gap-xs px-md py-xs min-h-[40px] rounded-lg bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-sm shadow-sm transition-transform active:scale-95">
+          <span data-i18n="nav_start">Start Teaching</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+
+        <!-- Mobile Menu Hamburger -->
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" aria-label="Toggle navigation menu" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-light-outline-variant text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface px-lg py-md flex flex-col gap-sm shadow-lg">
+      <a href="teach_back_landing.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_home">Home</a>
+      <a href="curriculum_library.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_curriculum">Curriculum & Misconceptions</a>
+      <a href="about_sdg.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_sdg">Mission & SDG 4 Impact</a>
+      <a href="student_dashboard.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_student">Student Portal</a>
+      <a href="teacher_dashboard.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_teacher">Teacher Portal</a>
+      <a href="sign_in_sign_up.html" class="py-sm font-label text-label-lg text-light-primary" data-i18n="nav_signin">Sign In / Register</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main class="flex-1">
+    <section class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-12 md:py-20 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+      
+      <!-- Left Column: Value Proposition -->
+      <div class="flex-1 flex flex-col gap-6 text-left">
+        <!-- SDG 4 Pill -->
+        <div class="inline-flex items-center gap-sm px-md py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant w-fit shadow-xs">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary animate-pulse"></span>
+          <span class="font-label text-label-sm text-light-primary font-semibold" data-i18n="sdg_pill">UN SDG 4 · Quality Education</span>
+        </div>
+
+        <h1 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-light-on-surface tracking-tight leading-tight" data-i18n="hero_title">
+          Don't just ask AI for answers. Teach Rihin instead.
+        </h1>
+
+        <p class="font-body text-base sm:text-lg text-light-on-surface-variant leading-relaxed max-w-2xl" data-i18n="hero_sub">
+          Rihin is a confused virtual classmate holding hidden misconceptions. Explain concepts in English or বাংলা, watch his Understanding Meter rise, and discover what you truly know before an exam exposes your gaps.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap items-center gap-md pt-2">
+          <a href="topic_picker.html" class="inline-flex items-center justify-center gap-sm px-xl py-3 rounded-xl bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-lg shadow-md transition-all hover:shadow-lg active:scale-95">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+            <span data-i18n="hero_cta">Teach Rihin Now</span>
+          </a>
+
+          <a href="curriculum_library.html" class="inline-flex items-center justify-center gap-sm px-lg py-3 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low text-light-on-surface font-label text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">menu_book</span>
+            <span data-i18n="hero_secondary">Explore Topics</span>
+          </a>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-light-outline-variant/60 max-w-lg">
+          <div class="flex flex-col">
+            <span class="font-title text-xl font-bold text-light-primary">100% Free</span>
+            <span class="font-body text-xs text-light-on-surface-variant">For every student</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-xl font-bold text-accent">&lt; 50 KB</span>
+            <span class="font-body text-xs text-light-on-surface-variant">2G/3G optimized</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-xl font-bold text-light-primary">বাংলা + EN</span>
+            <span class="font-body text-xs text-light-on-surface-variant">Bilingual speech</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Rihin Simulator Preview -->
+      <div class="flex-1 w-full max-w-lg lg:max-w-none">
+        <div class="p-6 sm:p-8 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xl relative overflow-hidden flex flex-col gap-6">
+          
+          <!-- Card Header -->
+          <div class="flex items-center justify-between pb-4 border-b border-light-outline-variant/60">
+            <div class="flex items-center gap-sm">
+              <span class="w-3 h-3 rounded-full bg-light-primary"></span>
+              <span class="font-label text-label-lg text-light-on-surface font-semibold" data-i18n="rihin_card_name">Rihin · Classmate</span>
+            </div>
+            <span id="heroRihinState" class="font-label text-label-sm text-light-secondary font-semibold" data-i18n="rihin_confused">Confused · Needs your explanation</span>
+          </div>
+
+          <!-- Rihin Character Avatar & Dialog Bubble -->
+          <div class="flex items-center gap-5">
+            <!-- Animated SVG Avatar -->
+            <div class="w-20 h-20 shrink-0 rounded-2xl bg-mint-bg border-2 border-light-outline-variant flex items-center justify-center p-1.5 shadow-sm">
+              <svg viewBox="0 0 80 80" class="w-full h-full rihin-breathe" aria-label="Rihin the virtual student">
+                <!-- Hair & Head -->
+                <path d="M22 36 C22 18, 58 18, 58 36 C58 54, 22 54, 22 36 Z" fill="#FFE0B2"></path>
+                <path d="M20 30 C20 12, 60 12, 60 30 C54 22, 26 22, 20 30 Z" fill="#3E2723"></path>
+                <!-- Eyes -->
+                <ellipse cx="32" cy="36" rx="3" ry="3.5" fill="#1B2B25"></ellipse>
+                <ellipse cx="48" cy="36" rx="3" ry="3.5" fill="#1B2B25"></ellipse>
+                <circle cx="33" cy="35" r="1" fill="#FFFFFF"></circle>
+                <circle cx="49" cy="35" r="1" fill="#FFFFFF"></circle>
+                <!-- Eyebrows (Dynamic) -->
+                <path id="heroRihinBrows" d="M24 30 L35 32 M56 30 L45 32" stroke="#1B2B25" stroke-width="2.5" stroke-linecap="round"></path>
+                <!-- Mouth (Dynamic) -->
+                <path id="heroRihinMouth" d="M28 49 Q36 43 44 49" stroke="#1B2B25" stroke-width="2.8" stroke-linecap="round" fill="none"></path>
+              </svg>
+            </div>
+
+            <!-- Speech Bubble -->
+            <div class="flex-1 p-4 rounded-2xl rounded-tl-sm bg-light-surface-container-low border border-light-outline-variant relative">
+              <p id="heroRihinQuote" class="font-body text-sm sm:text-base text-light-on-surface leading-snug italic" data-i18n="rihin_quote_1">
+                "Wait… don't plants just eat soil through their roots like we eat rice?"
+              </p>
+            </div>
+          </div>
+
+          <!-- Understanding Gauge -->
+          <div class="flex flex-col gap-2 pt-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-variant font-medium" data-i18n="meter_label">Rihin's Understanding</span>
+              <span id="heroMeterBadge" class="px-md py-xs rounded-full bg-accent-soft text-on-accent-soft font-label text-label-sm font-semibold tabular-nums">22%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
+              <div id="heroMeterBar" class="h-full rounded-full bg-accent meter-transition" style="width: 22%;"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Correction Trigger -->
+          <div class="pt-2">
+            <button id="heroDemoBtn" type="button" class="w-full min-h-[46px] px-lg py-sm rounded-xl bg-mint-bg hover:bg-light-primary-container text-light-primary font-label text-label-md font-semibold border border-light-primary/30 flex items-center justify-center gap-sm transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">magic_button</span>
+              <span data-i18n="hero_demo_btn">Try correcting Rihin</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Learning by Teaching Workflow -->
+    <section class="bg-light-surface-container-low/60 border-y border-light-outline-variant py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl">
+        <div class="max-w-2xl text-left mb-12 sm:mb-16">
+          <h2 class="font-headline text-2xl sm:text-3xl font-bold text-light-on-surface tracking-tight" data-i18n="how_title">
+            How Teach-Back Works in 4 Steps
+          </h2>
+          <p class="font-body text-base text-light-on-surface-variant mt-3" data-i18n="how_sub">
+            Built on the Protégé Effect: teaching someone else helps you retain up to 90% of a concept.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <!-- Step 1 -->
+          <div class="p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4 interactive-card">
+            <div class="w-12 h-12 rounded-xl bg-light-primary/10 text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[26px]">category</span>
+            </div>
+            <h3 class="font-title text-title-lg font-semibold text-light-on-surface" data-i18n="step1_t">1. Pick a topic</h3>
+            <p class="font-body text-sm text-light-on-surface-variant leading-relaxed" data-i18n="step1_d">
+              Choose Photosynthesis, Quadratic Equations, or Newton's Laws aligned with NCTB curriculum.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4 interactive-card">
+            <div class="w-12 h-12 rounded-xl bg-accent-soft text-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[26px]">record_voice_over</span>
+            </div>
+            <h3 class="font-title text-title-lg font-semibold text-light-on-surface" data-i18n="step2_t">2. Teach by voice or text</h3>
+            <p class="font-body text-sm text-light-on-surface-variant leading-relaxed" data-i18n="step2_d">
+              Explain clearly to Rihin. He challenges vague answers and holds realistic misconceptions.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4 interactive-card">
+            <div class="w-12 h-12 rounded-xl bg-success-soft text-light-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[26px]">trending_up</span>
+            </div>
+            <h3 class="font-title text-title-lg font-semibold text-light-on-surface" data-i18n="step3_t">3. Watch Rihin learn</h3>
+            <p class="font-body text-sm text-light-on-surface-variant leading-relaxed" data-i18n="step3_d">
+              See the live Understanding Meter climb and flip open misconceptions to Resolved.
+            </p>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-4 interactive-card">
+            <div class="w-12 h-12 rounded-xl bg-light-secondary-container text-light-secondary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[26px]">assessment</span>
+            </div>
+            <h3 class="font-title text-title-lg font-semibold text-light-on-surface" data-i18n="step4_t">4. Get your teaching report</h3>
+            <p class="font-body text-sm text-light-on-surface-variant leading-relaxed" data-i18n="step4_d">
+              Review your explanation clarity score while teachers spot class-wide gaps in real time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bangladesh Impact & SDG 4 Spotlight -->
+    <section class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-16 sm:py-24">
+      <div class="p-8 sm:p-12 lg:p-16 rounded-3xl bg-mint-bg border border-light-primary/20 flex flex-col lg:flex-row items-center justify-between gap-12">
+        <div class="flex-1 flex flex-col gap-6 text-left">
+          <div class="inline-flex items-center gap-xs px-md py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm font-semibold w-fit">
+            <span>SDG 4: Quality Education</span>
+          </div>
+
+          <h2 class="font-headline text-2xl sm:text-3xl lg:text-4xl font-bold text-on-mint-bg tracking-tight" data-i18n="impact_title">
+            Designed for Classrooms Across Bangladesh
+          </h2>
+
+          <p class="font-body text-base text-on-mint-bg/80 leading-relaxed" data-i18n="impact_sub">
+            With 40–60 students per classroom, teachers rarely have time to hear every student explain concepts out loud. Teach-Back works on entry-level Android phones over 3G, supports Bangla voice, and generates class-wide misconception heatmaps.
+          </p>
+
+          <div class="flex flex-wrap gap-4 pt-2">
+            <a href="about_sdg.html" class="inline-flex items-center gap-xs px-lg py-3 rounded-xl bg-light-primary text-light-on-primary font-label text-label-md font-semibold hover:bg-light-primary/90 transition-colors">
+              <span>Read Full SDG 4 Impact Plan</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+            <a href="teacher_dashboard.html" class="inline-flex items-center gap-xs px-lg py-3 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md font-semibold hover:bg-light-surface-container-low transition-colors">
+              <span>View Educator Heatmap</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="w-full lg:w-96 p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-md flex flex-col gap-4">
+          <h3 class="font-title text-title-md font-bold text-light-on-surface" data-i18n="sdg_card_t">Inclusive, equitable active learning</h3>
+          <p class="font-body text-sm text-light-on-surface-variant leading-relaxed" data-i18n="sdg_card_d">
+            Rihin is an AI classmate who can be wrong—never used for high-stakes grading, always built to cultivate critical thinking and self-confidence.
+          </p>
+          <div class="pt-4 border-t border-light-outline-variant flex items-center justify-between text-xs text-light-primary font-semibold">
+            <span>Targets: 4.1 · 4.5 · 4.c</span>
+            <span class="material-symbols-outlined text-[18px]">verified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Universal Footer -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-auto">
+    <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl py-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-sm">
+        <span class="w-8 h-8 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]">school</span>
+        </span>
+        <span class="font-headline text-title-md text-light-on-surface font-bold">Teach-Back</span>
+        <span class="text-light-outline font-body text-sm">·</span>
+        <p class="font-body text-sm text-light-on-surface-variant" data-i18n="footer_note">Teach-Back · Active Learning Platform · UN SDG 4</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 font-label text-label-sm text-light-on-surface-variant">
+        <a href="curriculum_library.html" class="hover:text-light-primary transition-colors">Curriculum</a>
+        <a href="about_sdg.html" class="hover:text-light-primary transition-colors">Mission & SDG 4</a>
+        <a href="student_dashboard.html" class="hover:text-light-primary transition-colors">Student Portal</a>
+        <a href="teacher_dashboard.html" class="hover:text-light-primary transition-colors">Teacher Portal</a>
+        <a href="sign_in_sign_up.html" class="hover:text-light-primary transition-colors">Sign In</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

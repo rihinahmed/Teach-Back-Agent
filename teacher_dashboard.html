@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Educator Dashboard — Teach-Back</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased flex flex-col min-h-screen">
+
+  <!-- Universal Header -->
+  <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl h-16 flex items-center justify-between gap-md">
+      <a href="teach_back_landing.html" class="flex items-center gap-sm shrink-0">
+        <span class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[22px]">co_present</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-mint-bg tracking-tight" data-i18n="teacher_brand">Teach-Back · Educator</span>
+          <span class="font-label text-[11px] text-light-on-surface-variant hidden sm:inline">Diagnostic Misconception Radar</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-md lg:gap-lg font-label text-label-lg text-light-on-surface-variant">
+        <a href="teach_back_landing.html" class="hover:text-light-primary transition-colors" data-i18n="nav_home">Home</a>
+        <a href="curriculum_library.html" class="hover:text-light-primary transition-colors" data-i18n="nav_curriculum">Curriculum</a>
+        <a href="about_sdg.html" class="hover:text-light-primary transition-colors" data-i18n="nav_sdg">Mission & SDG 4</a>
+        <a href="student_dashboard.html" class="hover:text-light-primary transition-colors" data-i18n="nav_student">Student Portal</a>
+        <a href="teacher_dashboard.html" class="text-light-primary font-semibold" data-i18n="nav_teacher">Teacher Portal</a>
+      </nav>
+
+      <div class="flex items-center gap-xs sm:gap-sm">
+        <button id="lowDataBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-sm py-xs min-h-[40px] rounded-lg bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface" title="Low-Data Mode">
+          <span class="material-symbols-outlined text-[18px] text-light-primary">data_saver_on</span>
+          <span class="hidden sm:inline" data-i18n="low_data">Low-Data</span>
+        </button>
+
+        <button id="langBtn" type="button" class="inline-flex items-center gap-xs px-sm py-xs min-h-[40px] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary font-semibold">
+          <span class="material-symbols-outlined text-[16px]">translate</span>
+          <span id="langLabel">বাংলা</span>
+        </button>
+
+        <button id="exportBtn" type="button" class="hidden sm:inline-flex items-center gap-xs px-md py-xs min-h-[40px] rounded-lg bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-sm font-semibold shadow-xs">
+          <span class="material-symbols-outlined text-[18px]">download</span>
+          <span data-i18n="export_btn">Export Report</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-light-outline-variant text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface px-lg py-md flex flex-col gap-sm shadow-lg">
+      <a href="teach_back_landing.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_home">Home</a>
+      <a href="curriculum_library.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_curriculum">Curriculum & Misconceptions</a>
+      <a href="about_sdg.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_sdg">Mission & SDG 4 Impact</a>
+      <a href="student_dashboard.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_student">Student Portal</a>
+      <a href="teacher_dashboard.html" class="py-sm font-label text-label-lg text-light-primary font-semibold" data-i18n="nav_teacher">Teacher Portal</a>
+    </div>
+  </header>
+
+  <!-- Teacher Dashboard Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-md sm:px-lg lg:px-xl py-8 flex flex-col gap-8">
+    
+    <!-- Class Header & Controls -->
+    <div class="p-6 sm:p-8 rounded-3xl bg-mint-bg border border-light-primary/20 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col gap-2 text-center sm:text-left">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold w-fit mx-auto sm:mx-0">
+          <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+          <span>Live Classroom Telemetry</span>
+        </div>
+        <h1 class="font-headline text-2xl sm:text-3xl font-bold text-on-mint-bg" data-i18n="class_title">
+          Class 8 Science · Section B
+        </h1>
+        <p class="font-body text-sm sm:text-base text-on-mint-bg/80" data-i18n="class_sub">
+          34 active students · Real-time misconception heatmap from Rihin sessions
+        </p>
+      </div>
+
+      <!-- Class Join Code & Anonymize Action -->
+      <div class="flex items-center gap-3">
+        <div class="flex flex-col items-end p-3 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs">
+          <span class="font-label text-[11px] text-light-on-surface-variant uppercase font-semibold" data-i18n="join_code_lbl">Class Join Code</span>
+          <div class="flex items-center gap-2 mt-0.5">
+            <span id="joinCodeText" class="font-headline text-lg font-bold text-light-primary tracking-wider">BD-8421</span>
+            <button id="copyCodeBtn" type="button" aria-label="Copy code" class="text-light-on-surface-variant hover:text-light-primary" title="Copy code">
+              <span class="material-symbols-outlined text-[18px]">content_copy</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="anonBtn" type="button" aria-pressed="false" class="min-h-[48px] px-4 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm font-semibold text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px]">shield_person</span>
+          <span data-i18n="anon_btn">Anonymise Names</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Misconception Heatmap Section -->
+    <section class="p-6 sm:p-8 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col gap-6">
+      
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-light-outline-variant/60">
+        <div class="flex flex-col">
+          <h2 class="font-title text-xl font-bold text-light-on-surface" data-i18n="heatmap_title">
+            Classroom Misconception Heatmap
+          </h2>
+          <span class="font-body text-xs text-light-on-surface-variant" data-i18n="heatmap_hint">
+            Click any cell to see student breakdown & teaching suggestions
+          </span>
+        </div>
+
+        <!-- Filter Select -->
+        <select id="classFilterSelect" class="min-h-[38px] px-3 py-1 rounded-xl bg-light-surface-container-low border border-light-outline-variant text-xs font-label text-light-on-surface focus:outline-none focus:border-light-primary">
+          <option value="sci8">General Science (Class 8)</option>
+          <option value="math9">Mathematics (Class 9)</option>
+          <option value="phy10">Physics (Class 10)</option>
+        </select>
+      </div>
+
+      <!-- Heatmap Cells Grid -->
+      <div id="heatGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 transition-opacity duration-200">
+        
+        <!-- Cell 1: Soil = Food (High Severity) -->
+        <button type="button" data-concept="Soil = Food" data-count="19" data-detail="19 of 34 students believe roots swallow soil particles directly for food, rather than understanding that leaves synthesize glucose from light and CO₂." class="heat-cell p-4 rounded-2xl bg-light-error-container text-light-on-error-container border border-light-error/40 flex flex-col items-center text-center gap-1.5 transition-transform hover:scale-102 cursor-pointer ring-2 ring-light-primary">
+          <span class="font-title text-xl font-bold tabular-nums">56%</span>
+          <span class="font-label text-xs font-semibold" data-i18n="h1_t">Soil = Food</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-semibold">19 Students</span>
+        </button>
+
+        <!-- Cell 2: Night Only (Medium Severity) -->
+        <button type="button" data-concept="Night Only" data-count="12" data-detail="12 students assume photosynthesis occurs in the dark while the plant rests, confusing dark reactions with the overall daytime light-dependent process." class="heat-cell p-4 rounded-2xl bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/30 flex flex-col items-center text-center gap-1.5 transition-transform hover:scale-102 cursor-pointer">
+          <span class="font-title text-xl font-bold tabular-nums">35%</span>
+          <span class="font-label text-xs font-semibold" data-i18n="h2_t">Night Only</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-semibold">12 Students</span>
+        </button>
+
+        <!-- Cell 3: CO₂ Intake (Low Severity) -->
+        <button type="button" data-concept="CO₂ Intake" data-count="5" data-detail="5 students are confused about stomata pores and believe roots absorb carbon dioxide from ground moisture." class="heat-cell p-4 rounded-2xl bg-success-soft text-on-success-soft border border-light-primary/30 flex flex-col items-center text-center gap-1.5 transition-transform hover:scale-102 cursor-pointer">
+          <span class="font-title text-xl font-bold tabular-nums">15%</span>
+          <span class="font-label text-xs font-semibold" data-i18n="h3_t">CO₂ Intake</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-semibold">5 Students</span>
+        </button>
+
+        <!-- Cell 4: Discriminant Sign -->
+        <button type="button" data-concept="Discriminant Sign" data-count="14" data-detail="14 students forget that a negative discriminant (b² - 4ac < 0) produces no real roots, trying to force square roots of negative numbers." class="heat-cell p-4 rounded-2xl bg-light-secondary-container text-light-on-secondary-container border border-light-secondary/30 flex flex-col items-center text-center gap-1.5 transition-transform hover:scale-102 cursor-pointer">
+          <span class="font-title text-xl font-bold tabular-nums">41%</span>
+          <span class="font-label text-xs font-semibold" data-i18n="h4_t">Discriminant</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-light-secondary text-light-on-secondary font-semibold">14 Students</span>
+        </button>
+
+        <!-- Cell 5: Mass vs Gravity -->
+        <button type="button" data-concept="Mass & Gravity" data-count="8" data-detail="8 students conflate invariant mass with weight/gravitational force when objects are in freefall." class="heat-cell p-4 rounded-2xl bg-success-soft text-on-success-soft border border-light-primary/30 flex flex-col items-center text-center gap-1.5 transition-transform hover:scale-102 cursor-pointer">
+          <span class="font-title text-xl font-bold tabular-nums">24%</span>
+          <span class="font-label text-xs font-semibold" data-i18n="h5_t">Mass & Gravity</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-semibold">8 Students</span>
+        </button>
+
+        <!-- Cell 6: 3rd Law Action-Reaction -->
+        <button type="button" data-concept="3rd Law Pairs" data-count="21" data-detail="21 of 34 students believe action-reaction force pairs cancel each other out on the same body, preventing acceleration." class="heat-cell p-4 rounded-2xl bg-light-error-container text-light-on-error-container border border-light-error/40 flex flex-col items-center text-center gap-1.5 transition-transform hover:scale-102 cursor-pointer">
+          <span class="font-title text-xl font-bold tabular-nums">62%</span>
+          <span class="font-label text-xs font-semibold" data-i18n="h6_t">3rd Law Pairs</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-light-error text-light-on-error font-semibold">21 Students</span>
+        </button>
+
+      </div>
+
+      <!-- Detail Inspection Box -->
+      <div id="heatDetail" class="pt-2">
+        <div class="flex flex-col gap-xs p-md rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-light-on-surface font-semibold">Soil = Food Misconception</span>
+            <span class="px-sm py-xs rounded-full bg-light-error-container text-light-on-error-container font-label text-label-sm font-semibold">19 students stuck</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            19 of 34 students believe roots swallow soil particles directly for food, rather than understanding that leaves synthesize glucose from light and CO₂.
+          </p>
+          <div class="mt-xs pt-xs border-t border-light-outline-variant flex items-center justify-between text-label-sm text-light-primary">
+            <span>💡 Suggested 5-minute remedial prompt provided for tomorrow's class</span>
+            <button type="button" class="underline font-semibold" onclick="alert('Teaching suggestion: Ask class whether solar panels or water pumps generate the plant\'s electricity, comparing light energy to metabolic energy.')">View Intervention Prompt</button>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Student Progress Roster Table -->
+    <section class="p-6 sm:p-8 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-title text-xl font-bold text-light-on-surface" data-i18n="students_title">
+          Student Progress Roster
+        </h2>
+        <span class="font-label text-xs text-light-on-surface-variant">Sorted by recent activity</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-light-outline-variant text-xs font-label text-light-on-surface-variant uppercase">
+              <th class="py-3 px-4">Student Name</th>
+              <th class="py-3 px-4">Sessions</th>
+              <th class="py-3 px-4">Misconceptions Resolved</th>
+              <th class="py-3 px-4">Teaching Clarity</th>
+              <th class="py-3 px-4 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-light-outline-variant/60 font-body text-sm">
+            
+            <tr class="hover:bg-light-surface-container-low transition-colors">
+              <td class="py-3 px-4">
+                <p class="student-name font-title text-sm font-bold text-light-on-surface" data-real="Nusrat Jahan" data-anon="Student #01">Nusrat Jahan</p>
+                <p class="font-label text-xs text-light-on-surface-variant">Roll: 01 · Class 8B</p>
+              </td>
+              <td class="py-3 px-4 tabular-nums">4 sessions</td>
+              <td class="py-3 px-4 text-light-primary font-semibold tabular-nums">7 resolved</td>
+              <td class="py-3 px-4">
+                <span class="px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-xs font-semibold tabular-nums">84%</span>
+              </td>
+              <td class="py-3 px-4 text-right">
+                <a href="teaching_report.html?topic=photosynthesis&score=84&turns=8&resolved=2" class="text-xs font-label text-light-primary font-semibold underline" data-i18n="st_view_report">View Report</a>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-light-surface-container-low transition-colors">
+              <td class="py-3 px-4">
+                <p class="student-name font-title text-sm font-bold text-light-on-surface" data-real="Fahim Ahmed" data-anon="Student #02">Fahim Ahmed</p>
+                <p class="font-label text-xs text-light-on-surface-variant">Roll: 02 · Class 8B</p>
+              </td>
+              <td class="py-3 px-4 tabular-nums">2 sessions</td>
+              <td class="py-3 px-4 text-accent font-semibold tabular-nums">3 resolved</td>
+              <td class="py-3 px-4">
+                <span class="px-2.5 py-1 rounded-full bg-accent-soft text-on-accent-soft font-label text-xs font-semibold tabular-nums">62%</span>
+              </td>
+              <td class="py-3 px-4 text-right">
+                <a href="teaching_report.html?topic=quadratic&score=62&turns=6&resolved=1" class="text-xs font-label text-light-primary font-semibold underline" data-i18n="st_view_report">View Report</a>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-light-surface-container-low transition-colors">
+              <td class="py-3 px-4">
+                <p class="student-name font-title text-sm font-bold text-light-on-surface" data-real="Farhana Karim" data-anon="Student #03">Farhana Karim</p>
+                <p class="font-label text-xs text-light-on-surface-variant">Roll: 03 · Class 8B</p>
+              </td>
+              <td class="py-3 px-4 tabular-nums">5 sessions</td>
+              <td class="py-3 px-4 text-light-primary font-semibold tabular-nums">9 resolved</td>
+              <td class="py-3 px-4">
+                <span class="px-2.5 py-1 rounded-full bg-success-soft text-on-success-soft font-label text-xs font-semibold tabular-nums">91%</span>
+              </td>
+              <td class="py-3 px-4 text-right">
+                <a href="teaching_report.html?topic=photosynthesis&score=91&turns=9&resolved=3" class="text-xs font-label text-light-primary font-semibold underline" data-i18n="st_view_report">View Report</a>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-6 text-center text-xs text-light-on-surface-variant">
+    <p>Teach-Back · Active Learning Platform · UN SDG 4</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/teacher.js"></script>
+</body>
+</html>

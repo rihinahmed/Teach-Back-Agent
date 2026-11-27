@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Teaching Room — Teach Rihin | Teach-Back</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased flex flex-col min-h-screen">
+
+  <!-- Session Top Bar -->
+  <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant px-md sm:px-lg py-3 flex items-center justify-between gap-sm">
+    <div class="flex items-center gap-sm">
+      <a href="topic_picker.html" class="w-9 h-9 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors" title="Back to Topics">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 id="topicTitle" class="font-title text-title-md font-bold text-light-on-surface truncate max-w-[200px] sm:max-w-md" data-i18n="topic_title">
+          Photosynthesis
+        </h1>
+        <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">
+          <span data-i18n="turn_label">Turn</span> <span id="turnCount">1</span>/15
+        </span>
+      </div>
+    </div>
+
+    <!-- Controls & Finish -->
+    <div class="flex items-center gap-xs sm:gap-sm">
+      <button id="lowDataBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-sm py-xs min-h-[38px] rounded-lg bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface" title="Low-Data Mode">
+        <span class="material-symbols-outlined text-[18px] text-light-primary">data_saver_on</span>
+        <span class="hidden sm:inline" data-i18n="low_data">Low-Data</span>
+      </button>
+
+      <button id="langBtn" type="button" class="inline-flex items-center gap-xs px-sm py-xs min-h-[38px] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary font-semibold">
+        <span class="material-symbols-outlined text-[16px]">translate</span>
+        <span id="langLabel">বাংলা</span>
+      </button>
+
+      <button id="endSessionBtn" type="button" class="inline-flex items-center gap-xs px-md py-xs min-h-[38px] rounded-lg bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-sm font-semibold shadow-xs transition-transform active:scale-95">
+        <span class="material-symbols-outlined text-[16px]">check_circle</span>
+        <span data-i18n="end_btn">Finish Session</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Interactive Teaching Arena -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-md sm:px-lg py-4 sm:py-6 flex flex-col lg:flex-row gap-6">
+    
+    <!-- Left Stage: Rihin Virtual Classmate Panel -->
+    <aside class="w-full lg:w-80 shrink-0 flex flex-col gap-4">
+      
+      <!-- Character Card -->
+      <div class="p-5 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col items-center gap-4">
+        
+        <!-- Avatar + Radial Understanding Gauge -->
+        <div class="relative w-28 h-28 flex items-center justify-center">
+          <!-- Radial SVG Meter Ring -->
+          <svg class="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 80 80">
+            <!-- Background Track -->
+            <circle cx="40" cy="40" r="32" stroke="#E0EEE7" stroke-width="5" fill="none"></circle>
+            <!-- Filled Progress Arc -->
+            <circle id="radialMeterPath" cx="40" cy="40" r="32" stroke="#E07A1F" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="201" stroke-dashoffset="165" class="transition-all duration-500"></circle>
+          </svg>
+
+          <!-- Rihin Animated Avatar -->
+          <div class="w-20 h-20 rounded-full bg-mint-bg flex items-center justify-center p-1 overflow-hidden shadow-inner">
+            <svg id="rihinAvatarSvg" viewBox="0 0 80 80" class="w-full h-full rihin-breathe" aria-label="Rihin avatar">
+              <!-- Hair & Face -->
+              <path d="M22 36 C22 18, 58 18, 58 36 C58 54, 22 54, 22 36 Z" fill="#FFE0B2"></path>
+              <path d="M20 30 C20 12, 60 12, 60 30 C54 22, 26 22, 20 30 Z" fill="#3E2723"></path>
+              <!-- Eyes -->
+              <ellipse id="rihinEyes" cx="32" cy="36" rx="3" ry="3.5" fill="#1B2B25"></ellipse>
+              <ellipse cx="48" cy="36" rx="3" ry="3.5" fill="#1B2B25"></ellipse>
+              <circle cx="33" cy="35" r="1" fill="#FFFFFF"></circle>
+              <circle cx="49" cy="35" r="1" fill="#FFFFFF"></circle>
+              <!-- Eyebrows -->
+              <path id="rihinBrows" d="M24 30 L35 32 M56 30 L45 32" stroke="#1B2B25" stroke-width="2.5" stroke-linecap="round"></path>
+              <!-- Mouth -->
+              <path id="rihinMouth" d="M28 49 Q36 43 44 49" stroke="#1B2B25" stroke-width="2.8" stroke-linecap="round" fill="none"></path>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Character State & Status -->
+        <div class="flex flex-col items-center text-center gap-1">
+          <div class="flex items-center gap-2">
+            <span class="font-title text-title-md font-bold text-light-on-surface" data-i18n="rihin_name">Rihin</span>
+            <span id="rihinMoodPill" class="px-sm py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-xs font-semibold" data-i18n="mood_confused">Confused</span>
+          </div>
+          <p id="rihinStatusNote" class="font-body text-xs text-light-on-surface-variant max-w-[200px]" data-i18n="status_confused">
+            Explain clearly to boost his understanding.
+          </p>
+        </div>
+
+        <!-- Numeric Understanding Meter Badge -->
+        <div class="w-full pt-3 border-t border-light-outline-variant/60 flex items-center justify-between text-xs font-label">
+          <span class="text-light-on-surface-variant" data-i18n="meter_label">Rihin's Understanding</span>
+          <span id="meterPercentageText" class="px-2 py-0.5 rounded-md bg-light-surface-container font-bold text-light-primary tabular-nums">18%</span>
+        </div>
+      </div>
+
+      <!-- Hidden Misconception Tracker -->
+      <div class="p-4 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-label-md font-bold text-light-on-surface" data-i18n="misc_title">
+            Rihin's Hidden Misconceptions
+          </h2>
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant">lightbulb</span>
+        </div>
+
+        <!-- Misconception Cards Container -->
+        <div id="miscListContainer" class="flex flex-col gap-2">
+          <!-- Dynamically populated by js/session.js -->
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Right Stage: Live Interactive Conversation Area -->
+    <section class="flex-1 flex flex-col rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden min-h-[460px]">
+      
+      <!-- Chat Messages Container -->
+      <div id="chatBox" class="flex-1 p-4 sm:p-6 overflow-y-auto flex flex-col gap-4 max-h-[520px]">
+        <!-- Dynamic message bubbles append here -->
+      </div>
+
+      <!-- Suggested Quick Guidance Chips -->
+      <div class="px-4 py-2 border-t border-light-outline-variant/60 bg-light-surface-container-low/40 flex flex-col gap-1.5">
+        <span class="font-label text-[11px] text-light-on-surface-variant uppercase tracking-wider font-semibold" data-i18n="quick_hint_label">Suggested guidance:</span>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-body">
+          <button type="button" class="quick-chip shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors text-left" data-text="Photosynthesis requires daylight and sunlight energy—it doesn't happen in the dark at night!">
+            ☀️ "Needs sunlight, not night"
+          </button>
+          <button type="button" class="quick-chip shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors text-left" data-text="Roots only take in water and dissolved minerals; leaves synthesize glucose using sunlight!">
+            🌱 "Roots take water, not ready food"
+          </button>
+          <button type="button" class="quick-chip shrink-0 px-3 py-1 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary hover:text-light-primary transition-colors text-left" data-text="Microscopic pores called stomata on leaves breathe in CO₂ gas and release oxygen.">
+            🍃 "Stomata absorb CO₂ gas"
+          </button>
+        </div>
+      </div>
+
+      <!-- Chat Input Bar -->
+      <div class="p-3 sm:p-4 border-t border-light-outline-variant bg-light-surface-container-lowest">
+        <form id="chatForm" class="flex items-center gap-2">
+          
+          <!-- Voice Button -->
+          <button id="voiceBtn" type="button" aria-label="Speak in English or বাংলা" class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-xl bg-accent text-on-accent hover:bg-accent/90 shadow-xs transition-transform active:scale-95" title="Click to speak (English or বাংলা)">
+            <span class="material-symbols-outlined text-[22px]">mic</span>
+          </button>
+
+          <!-- Text Input -->
+          <input id="chatInput" type="text" autocomplete="off" placeholder="Explain in your own words (e.g. roots absorb water, not solid food)..." data-i18n-placeholder="placeholder" class="flex-1 min-h-[44px] px-4 py-2 rounded-xl bg-light-surface-container-low border border-light-outline-variant font-body text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+
+          <!-- Send Button -->
+          <button id="sendBtn" type="submit" aria-label="Send explanation" class="inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-xl bg-light-primary text-light-on-primary hover:bg-light-primary/90 shadow-xs transition-transform active:scale-95">
+            <span class="material-symbols-outlined text-[20px]">send</span>
+          </button>
+        </form>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/session.js"></script>
+</body>
+</html>

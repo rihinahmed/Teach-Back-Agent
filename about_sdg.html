@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission & UN SDG 4 Impact — Teach-Back</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased flex flex-col min-h-screen selection:bg-light-primary/20 selection:text-light-primary">
+
+  <!-- Universal Header -->
+  <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl h-16 flex items-center justify-between gap-md">
+      <a href="teach_back_landing.html" class="flex items-center gap-sm shrink-0">
+        <span class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[22px]">public</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-mint-bg tracking-tight" data-i18n="brand">Teach-Back</span>
+          <span class="font-label text-[11px] text-light-on-surface-variant hidden sm:inline" data-i18n="nav_sdg">Mission & SDG 4</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-md lg:gap-lg font-label text-label-lg text-light-on-surface-variant">
+        <a href="teach_back_landing.html" class="hover:text-light-primary transition-colors" data-i18n="nav_home">Home</a>
+        <a href="curriculum_library.html" class="hover:text-light-primary transition-colors" data-i18n="nav_curriculum">Curriculum</a>
+        <a href="about_sdg.html" class="text-light-primary font-semibold" data-i18n="nav_sdg">Mission & SDG 4</a>
+        <a href="student_dashboard.html" class="hover:text-light-primary transition-colors" data-i18n="nav_student">Student Portal</a>
+        <a href="teacher_dashboard.html" class="hover:text-light-primary transition-colors" data-i18n="nav_teacher">Teacher Portal</a>
+      </nav>
+
+      <div class="flex items-center gap-xs sm:gap-sm">
+        <button id="lowDataBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-sm py-xs min-h-[40px] rounded-lg bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface" title="Low-Data Mode">
+          <span class="material-symbols-outlined text-[18px] text-light-primary">data_saver_on</span>
+          <span class="hidden sm:inline" data-i18n="low_data">Low-Data</span>
+        </button>
+
+        <button id="langBtn" type="button" class="inline-flex items-center gap-xs px-sm py-xs min-h-[40px] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary font-semibold">
+          <span class="material-symbols-outlined text-[16px]">translate</span>
+          <span id="langLabel">বাংলা</span>
+        </button>
+
+        <a href="topic_picker.html" class="inline-flex items-center gap-xs px-md py-xs min-h-[40px] rounded-lg bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-sm font-semibold shadow-xs">
+          <span data-i18n="nav_start">Start Teaching</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-light-outline-variant text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface px-lg py-md flex flex-col gap-sm shadow-lg">
+      <a href="teach_back_landing.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_home">Home</a>
+      <a href="curriculum_library.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_curriculum">Curriculum & Misconceptions</a>
+      <a href="about_sdg.html" class="py-sm font-label text-label-lg text-light-primary font-semibold" data-i18n="nav_sdg">Mission & SDG 4 Impact</a>
+      <a href="student_dashboard.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_student">Student Portal</a>
+      <a href="teacher_dashboard.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_teacher">Teacher Portal</a>
+    </div>
+  </header>
+
+  <!-- Mission Hero -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-md sm:px-lg lg:px-xl py-12 flex flex-col gap-16">
+    
+    <div class="max-w-3xl flex flex-col gap-4 text-left">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mint-bg border border-light-primary/30 text-light-primary font-label text-xs font-semibold w-fit">
+        <span class="material-symbols-outlined text-[18px]">verified</span>
+        <span>United Nations Sustainable Development Goal 4</span>
+      </div>
+      <h1 class="font-headline text-3xl sm:text-4xl lg:text-5xl font-bold text-light-on-surface tracking-tight" data-i18n="sdg_title">
+        Transforming Education in Bangladesh Through Teaching AI
+      </h1>
+      <p class="font-body text-base sm:text-lg text-light-on-surface-variant leading-relaxed" data-i18n="sdg_subtitle">
+        How Teach-Back shifts students from passive rote memorization to active deep mastery, advancing UN Sustainable Development Goal 4.
+      </p>
+    </div>
+
+    <!-- The Problem: Rote Learning Crisis in Bangladesh -->
+    <section class="p-8 sm:p-10 rounded-3xl bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-6">
+      <div class="flex items-center gap-3 text-light-secondary font-title text-xl font-bold">
+        <span class="material-symbols-outlined text-[24px]">warning</span>
+        <h2>The Core Challenge: "মুখস্থ বিদ্যা" (Rote Memorization) & Oversized Classrooms</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-body text-sm text-light-on-surface-variant leading-relaxed">
+        <div class="p-5 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+          <span class="font-title text-base font-bold text-light-on-surface">50+ Students per Teacher</span>
+          <p>
+            In typical secondary schools across Bangladesh, one educator manages 40 to 65 students in a 40-minute period. Hearing each student articulate their reasoning aloud is physically impossible.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+          <span class="font-title text-base font-bold text-light-on-surface">Guidebooks & Spoon-Feeding</span>
+          <p>
+            Commercial guidebooks train students to memorize formulaic model answers for board exams (JSC, SSC, HSC), hiding deep conceptual misconceptions behind superficially correct keywords.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+          <span class="font-title text-base font-bold text-light-on-surface">High Private Coaching Costs</span>
+          <p>
+            Low-income and rural families spend significant household income on private tutors, widening the equity gap between urban affluent learners and rural students.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The Solution: Protégé Effect & Rihin -->
+    <section class="flex flex-col lg:flex-row items-center gap-10">
+      <div class="flex-1 flex flex-col gap-4 text-left">
+        <span class="font-label text-xs uppercase tracking-wider text-light-primary font-bold">Cognitive Science Pedagogy</span>
+        <h2 class="font-headline text-2xl sm:text-3xl font-bold text-light-on-surface">
+          Why Teaching Rihin Works Better Than an AI Tutor
+        </h2>
+        <p class="font-body text-base text-light-on-surface-variant leading-relaxed">
+          When students consult an AI tutor like ChatGPT, they remain passive consumers of pre-chewed answers. But when they teach <strong>Rihin</strong>—a virtual classmate deliberately programmed with stubborn misconceptions—the cognitive load flips:
+        </p>
+        <ul class="flex flex-col gap-3 font-body text-sm text-light-on-surface">
+          <li class="flex items-start gap-2">
+            <span class="text-light-primary font-bold">✓</span>
+            <span><strong>The Protégé Effect:</strong> Preparing to teach another person induces metacognitive monitoring and boosts retention up to 90%.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-light-primary font-bold">✓</span>
+            <span><strong>No Fear of Judgment:</strong> Rihin is confused too. Students explain freely in Bangla or English without anxiety.</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-light-primary font-bold">✓</span>
+            <span><strong>Exposing Blind Spots:</strong> If the student gives a vague answer ("it happens because of nature"), Rihin remains confused, prompting precision.</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Comparison Matrix -->
+      <div class="w-full lg:w-[480px] p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-md flex flex-col gap-4">
+        <h3 class="font-title text-title-md font-bold text-light-on-surface pb-2 border-b border-light-outline-variant/60">
+          Traditional AI Tutor vs Teach-Back Rihin
+        </h3>
+        
+        <div class="grid grid-cols-2 gap-3 text-xs font-body">
+          <div class="p-3 rounded-xl bg-light-surface-container-low flex flex-col gap-1">
+            <span class="font-bold text-light-secondary">Traditional AI Tutor</span>
+            <p class="text-light-on-surface-variant">Answers for the student</p>
+            <p class="text-light-on-surface-variant">Passive reading</p>
+            <p class="text-light-on-surface-variant">Hides lack of understanding</p>
+          </div>
+
+          <div class="p-3 rounded-xl bg-mint-bg border border-light-primary/30 flex flex-col gap-1">
+            <span class="font-bold text-light-primary">Teach-Back with Rihin</span>
+            <p class="text-on-mint-bg">Student teaches Rihin</p>
+            <p class="text-on-mint-bg">Active explanation & synthesis</p>
+            <p class="text-on-mint-bg">Exposes conceptual gaps</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- UN SDG 4 Targets Deep Dive -->
+    <section class="flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-xs uppercase tracking-wider text-light-primary font-bold">Commitment to Global Goals</span>
+        <h2 class="font-headline text-2xl sm:text-3xl font-bold text-light-on-surface">
+          Direct Alignment with UN SDG 4 Targets
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Target 4.1 -->
+        <article class="p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col gap-3 interactive-card">
+          <div class="w-12 h-12 rounded-2xl bg-mint-bg text-light-primary flex items-center justify-center font-bold text-lg">
+            4.1
+          </div>
+          <h3 class="font-title text-lg font-bold text-light-on-surface" data-i18n="sdg_target_41">
+            Target 4.1: Quality Primary & Secondary Education
+          </h3>
+          <p class="font-body text-sm text-light-on-surface-variant leading-relaxed" data-i18n="sdg_target_41_desc">
+            Ensures all girls and boys complete free, equitable, and quality primary and secondary education leading to relevant and effective learning outcomes.
+          </p>
+        </article>
+
+        <!-- Target 4.5 -->
+        <article class="p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col gap-3 interactive-card">
+          <div class="w-12 h-12 rounded-2xl bg-accent-soft text-accent flex items-center justify-center font-bold text-lg">
+            4.5
+          </div>
+          <h3 class="font-title text-lg font-bold text-light-on-surface" data-i18n="sdg_target_45">
+            Target 4.5: Eliminate Disparities & Ensure Equal Access
+          </h3>
+          <p class="font-body text-sm text-light-on-surface-variant leading-relaxed" data-i18n="sdg_target_45_desc">
+            Eliminates gender and socioeconomic disparities in education by running on entry-level 3G mobile phones with zero data fees.
+          </p>
+        </article>
+
+        <!-- Target 4.c -->
+        <article class="p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col gap-3 interactive-card">
+          <div class="w-12 h-12 rounded-2xl bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-bold text-lg">
+            4.c
+          </div>
+          <h3 class="font-title text-lg font-bold text-light-on-surface" data-i18n="sdg_target_4c">
+            Target 4.c: Substantially Increase Qualified Teachers
+          </h3>
+          <p class="font-body text-sm text-light-on-surface-variant leading-relaxed" data-i18n="sdg_target_4c_desc">
+            Empowers overburdened teachers with automated diagnostic misconception heatmaps so they can address root difficulties immediately.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Technical Architecture: Built for Bangladesh Low-Data Reality -->
+    <section class="p-8 sm:p-12 rounded-3xl bg-mint-bg border border-light-primary/20 flex flex-col lg:flex-row items-center justify-between gap-8">
+      <div class="flex-1 flex flex-col gap-4 text-left">
+        <h2 class="font-headline text-2xl sm:text-3xl font-bold text-on-mint-bg">
+          Ultra-Low-Data Architecture (&lt;50KB)
+        </h2>
+        <p class="font-body text-base text-on-mint-bg/80 leading-relaxed">
+          While modern Western EdTech platforms require heavy video streaming and high-speed broadband, Teach-Back is purposefully engineered for rural and semi-urban Bangladesh:
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+          <div class="p-3 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col">
+            <span class="font-title text-xl font-bold text-light-primary">&lt; 50 KB</span>
+            <span class="text-xs text-light-on-surface-variant">Page load size</span>
+          </div>
+          <div class="p-3 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col">
+            <span class="font-title text-xl font-bold text-light-primary">2G / 3G</span>
+            <span class="text-xs text-light-on-surface-variant">Network resilient</span>
+          </div>
+          <div class="p-3 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col">
+            <span class="font-title text-xl font-bold text-light-primary">Zero Video</span>
+            <span class="text-xs text-light-on-surface-variant">Low battery drain</span>
+          </div>
+          <div class="p-3 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant flex flex-col">
+            <span class="font-title text-xl font-bold text-light-primary">Web Audio</span>
+            <span class="text-xs text-light-on-surface-variant">No external MP3s</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3 shrink-0">
+        <a href="topic_picker.html" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-md font-semibold shadow-md transition-transform active:scale-95">
+          <span>Experience Teach-Back Now</span>
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </a>
+        <a href="curriculum_library.html" class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md font-semibold hover:bg-light-surface-container-low transition-colors">
+          <span>Explore Misconception Library</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Universal Footer -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-light-on-surface-variant">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">school</span>
+        </span>
+        <span class="font-bold text-light-on-surface">Teach-Back</span>
+        <span>· Active Learning Platform · UN SDG 4</span>
+      </div>
+
+      <div class="flex items-center gap-4 font-label">
+        <a href="teach_back_landing.html" class="hover:text-light-primary">Home</a>
+        <a href="curriculum_library.html" class="hover:text-light-primary">Curriculum</a>
+        <a href="student_dashboard.html" class="hover:text-light-primary">Student Portal</a>
+        <a href="teacher_dashboard.html" class="hover:text-light-primary">Teacher Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>

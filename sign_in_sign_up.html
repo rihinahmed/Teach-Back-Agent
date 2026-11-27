@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In & Register — Teach-Back</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-mint-bg text-light-on-surface font-body antialiased flex flex-col min-h-screen">
+
+  <!-- Top Simple Bar -->
+  <header class="w-full max-w-md mx-auto pt-6 px-4 flex items-center justify-between">
+    <a href="teach_back_landing.html" class="flex items-center gap-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+      <span class="w-9 h-9 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+      </span>
+      <span class="font-headline text-title-lg text-on-mint-bg font-bold tracking-tight" data-i18n="brand">Teach-Back</span>
+    </a>
+
+    <div class="flex items-center gap-xs">
+      <button id="lowDataBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-2.5 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface" title="Low-Data Mode">
+        <span class="material-symbols-outlined text-[16px] text-light-primary">data_saver_on</span>
+      </button>
+
+      <button id="langBtn" type="button" class="inline-flex items-center gap-xs px-2.5 py-1 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary font-semibold">
+        <span class="material-symbols-outlined text-[16px]">translate</span>
+        <span id="langLabel">বাংলা</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Centered Form Container -->
+  <main class="flex-1 flex flex-col justify-center px-4 py-8 max-w-md w-full mx-auto">
+    <div class="p-6 sm:p-8 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-lg flex flex-col gap-6">
+      
+      <div class="flex flex-col gap-1">
+        <h1 id="authHeading" class="font-headline text-2xl font-bold text-light-on-surface tracking-tight" data-i18n="auth_title_signin">
+          Sign in to Teach-Back
+        </h1>
+        <p class="font-body text-sm text-light-on-surface-variant" data-i18n="auth_sub">
+          Continue teaching Rihin or check your class dashboard.
+        </p>
+      </div>
+
+      <!-- Role Selector -->
+      <div class="grid grid-cols-2 gap-2" role="group" aria-label="Account role">
+        <button type="button" data-role="student" class="role-btn min-h-[44px] px-3 py-2 rounded-xl bg-light-surface-container-low border-2 border-light-primary font-label text-label-md text-light-primary flex items-center justify-center gap-1.5 transition-all">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          <span data-i18n="role_student">Student</span>
+        </button>
+        <button type="button" data-role="teacher" class="role-btn min-h-[44px] px-3 py-2 rounded-xl bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-md text-light-on-surface-variant flex items-center justify-center gap-1.5 transition-all">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">co_present</span>
+          <span data-i18n="role_teacher">Teacher</span>
+        </button>
+      </div>
+
+      <form id="authForm" class="flex flex-col gap-4">
+        <!-- Extra Fields for Sign Up (Hidden by default) -->
+        <div id="signupExtraFields" class="hidden flex flex-col gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm font-semibold text-light-on-surface" data-i18n="name_label">Full Name</span>
+            <input id="nameInput" type="text" placeholder="Nusrat Jahan" class="w-full min-h-[42px] px-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm font-semibold text-light-on-surface" data-i18n="school_label">School or College</span>
+            <input id="schoolInput" type="text" placeholder="Viqarunnisa Noon School & College" class="w-full min-h-[42px] px-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm font-semibold text-light-on-surface" data-i18n="email_label">Email</span>
+          <input id="emailInput" type="email" required placeholder="student@school.edu.bd" value="nusrat@student.ac.bd" class="w-full min-h-[42px] px-3 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm font-semibold text-light-on-surface" data-i18n="pass_label">Password</span>
+          <div class="relative flex items-center">
+            <input id="passInput" type="password" required value="••••••••" placeholder="••••••••" class="w-full min-h-[42px] pl-3 pr-10 py-2 rounded-lg bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <button id="togglePass" type="button" aria-label="Toggle password visibility" class="absolute right-2 w-8 h-8 flex items-center justify-center text-light-on-surface-variant hover:text-light-primary">
+              <span class="material-symbols-outlined text-[18px]">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <button type="submit" class="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-md font-semibold mt-2 shadow-sm transition-transform active:scale-95 flex items-center justify-center gap-2">
+          <span id="submitBtnSpan" data-i18n="submit_btn_signin">Sign In</span>
+          <span class="material-symbols-outlined text-[18px]">login</span>
+        </button>
+
+        <p id="authToast" class="hidden text-center font-label text-label-sm text-light-primary p-2 bg-success-soft/40 rounded-lg" role="status"></p>
+      </form>
+
+      <!-- Switch between Sign In and Sign Up -->
+      <div class="text-center pt-2 border-t border-light-outline-variant/60">
+        <a id="switchPrompt" href="#" class="font-body text-sm text-light-primary hover:underline" data-i18n="switch_to_signup">
+          New to Teach-Back? Create a free student/teacher account
+        </a>
+      </div>
+
+      <!-- Quick Demo Access Links -->
+      <div class="flex items-center justify-between pt-1 text-xs text-light-on-surface-variant font-label">
+        <span>Instant preview:</span>
+        <div class="flex items-center gap-2">
+          <a href="student_dashboard.html" class="underline text-light-primary hover:text-light-primary/80">Student View</a>
+          <span>·</span>
+          <a href="teacher_dashboard.html" class="underline text-light-primary hover:text-light-primary/80">Teacher View</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="w-full max-w-md mx-auto pb-6 text-center text-xs text-light-on-surface-variant">
+    <p>Teach-Back · Bangladesh Active Learning Initiative · UN SDG 4</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

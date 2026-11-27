@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teaching Report — Teach-Back</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant px-md sm:px-lg py-3 flex items-center justify-between">
+    <div class="flex items-center gap-sm">
+      <a href="student_dashboard.html" class="w-9 h-9 rounded-lg border border-light-outline-variant flex items-center justify-center text-light-on-surface-variant hover:text-light-primary hover:bg-light-surface-container-low transition-colors" title="Back to Dashboard">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </a>
+      <div class="flex flex-col">
+        <h1 class="font-title text-title-md font-bold text-light-on-surface" data-i18n="page_title">
+          Teaching Report
+        </h1>
+        <span id="topicPill" class="font-label text-xs text-light-primary font-semibold" data-i18n="topic_pill">
+          Photosynthesis · 8 Turns
+        </span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-xs sm:gap-sm">
+      <button id="lowDataBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-sm py-xs min-h-[38px] rounded-lg bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface" title="Low-Data Mode">
+        <span class="material-symbols-outlined text-[18px] text-light-primary">data_saver_on</span>
+        <span class="hidden sm:inline" data-i18n="low_data">Low-Data</span>
+      </button>
+
+      <button id="langBtn" type="button" class="inline-flex items-center gap-xs px-sm py-xs min-h-[38px] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary font-semibold">
+        <span class="material-symbols-outlined text-[16px]">translate</span>
+        <span id="langLabel">বাংলা</span>
+      </button>
+
+      <button id="printBtn" type="button" class="inline-flex items-center gap-xs px-md py-xs min-h-[38px] rounded-lg border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low transition-colors" title="Print or Save PDF">
+        <span class="material-symbols-outlined text-[18px]">print</span>
+        <span class="hidden sm:inline" data-i18n="print_btn">Print / PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Report Content -->
+  <main class="flex-1 max-w-3xl w-full mx-auto px-md sm:px-lg py-8 flex flex-col gap-6">
+    
+    <!-- Hero Score Card -->
+    <div class="p-6 sm:p-8 rounded-3xl bg-mint-bg border border-light-primary/25 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-6">
+      
+      <div class="flex flex-col gap-2 text-center sm:text-left">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold w-fit mx-auto sm:mx-0">
+          <span class="material-symbols-outlined text-[16px]">verified</span>
+          <span>Verified Active Teaching</span>
+        </div>
+        <h2 class="font-headline text-2xl sm:text-3xl font-bold text-on-mint-bg" data-i18n="hero_heading">
+          Great teaching session!
+        </h2>
+        <p id="heroSub" class="font-body text-sm sm:text-base text-on-mint-bg/80 max-w-md" data-i18n="hero_sub">
+          Rihin's understanding rose from 18% to 84%.
+        </p>
+      </div>
+
+      <!-- Circular Score Badge -->
+      <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+        <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="40" stroke="#E0EEE7" stroke-width="8" fill="none"></circle>
+          <circle id="scoreRing" cx="50" cy="50" r="40" stroke="#0B6E4F" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="40" class="transition-all duration-700"></circle>
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center">
+          <span id="scoreValue" class="font-title text-2xl font-bold text-light-primary tabular-nums">84%</span>
+          <span class="font-label text-[10px] text-light-on-surface-variant font-semibold uppercase" data-i18n="score_label">Clarity Score</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Breakdown Grid: Explained Well vs Concepts Missed -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      
+      <!-- Explained Well -->
+      <div class="p-5 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-light-primary font-title text-title-md font-bold">
+          <span class="material-symbols-outlined text-[20px]">check_circle</span>
+          <h3 data-i18n="well_title">Explained Well</h3>
+        </div>
+        <ul class="flex flex-col gap-2 font-body text-xs sm:text-sm text-light-on-surface">
+          <li class="flex items-start gap-2">
+            <span class="text-light-primary font-bold">✓</span>
+            <span data-i18n="w1">Sunlight as energy source</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-light-primary font-bold">✓</span>
+            <span data-i18n="w2">Roots absorb water, not food</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-light-primary font-bold">✓</span>
+            <span data-i18n="w3">Glucose made in leaves</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Concepts Missed -->
+      <div class="p-5 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-accent font-title text-title-md font-bold">
+          <span class="material-symbols-outlined text-[20px]">pending</span>
+          <h3 data-i18n="missed_title">Concepts Missed</h3>
+        </div>
+        <ul class="flex flex-col gap-2 font-body text-xs sm:text-sm text-light-on-surface">
+          <li class="flex items-start gap-2">
+            <span class="text-accent font-bold">○</span>
+            <span data-i18n="m1">Role of stomata in CO₂ intake</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <span class="text-accent font-bold">○</span>
+            <span data-i18n="m2">Oxygen released as byproduct</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Rihin Misconception Breakdown -->
+    <div class="p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col gap-4">
+      <h3 class="font-title text-title-md font-bold text-light-on-surface" data-i18n="misc_heading">
+        Rihin's Misconceptions
+      </h3>
+
+      <div class="flex flex-col gap-2">
+        <div class="p-3 rounded-xl bg-success-soft/30 border border-light-primary/30 flex items-center justify-between text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-light-primary text-[18px]">check_circle</span>
+            <span class="font-body text-light-on-surface" data-i18n="mc1">"Plants eat soil like food"</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold" data-i18n="res">Resolved</span>
+        </div>
+
+        <div class="p-3 rounded-xl bg-success-soft/30 border border-light-primary/30 flex items-center justify-between text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-light-primary text-[18px]">check_circle</span>
+            <span class="font-body text-light-on-surface" data-i18n="mc2">"Photosynthesis happens only at night"</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-xs font-semibold" data-i18n="res">Resolved</span>
+        </div>
+
+        <div class="p-3 rounded-xl bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between text-xs sm:text-sm">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-accent text-[18px]">help</span>
+            <span class="font-body text-light-on-surface" data-i18n="mc3">"Plants don't need carbon dioxide"</span>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-accent-soft text-on-accent-soft font-label text-xs font-semibold" data-i18n="open">Unresolved</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recommendations & Next Tips -->
+    <div class="p-6 rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col gap-3">
+      <div class="flex items-center gap-2 text-light-secondary font-title text-title-md font-bold">
+        <span class="material-symbols-outlined text-[20px]">tips_and_updates</span>
+        <h3 data-i18n="next_heading">Tips for Your Next Session</h3>
+      </div>
+      <div class="flex flex-col gap-2 font-body text-xs sm:text-sm text-light-on-surface-variant">
+        <p class="p-3 rounded-xl bg-light-surface-container-low" data-i18n="tip1">
+          Explain how microscopic leaf pores (stomata) allow CO₂ gas exchange.
+        </p>
+        <p class="p-3 rounded-xl bg-light-surface-container-low" data-i18n="tip2">
+          Give an everyday analogy for why oxygen is a byproduct vital for animals.
+        </p>
+      </div>
+    </div>
+
+    <!-- Navigation Action Buttons -->
+    <div class="grid grid-cols-2 gap-4 pt-2 pb-6">
+      <button id="btnDash" type="button" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-light-surface-container-low border border-light-outline-variant hover:bg-light-surface-container text-light-primary font-label text-label-md font-semibold transition-colors flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">dashboard</span>
+        <span data-i18n="btn_dash">Back to Dashboard</span>
+      </button>
+
+      <button id="btnAgain" type="button" class="min-h-[46px] px-4 py-2.5 rounded-xl bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-md font-semibold shadow-sm transition-transform active:scale-95 flex items-center justify-center gap-2">
+        <span class="material-symbols-outlined text-[18px]">replay</span>
+        <span data-i18n="btn_again">Teach Another Topic</span>
+      </button>
+    </div>
+
+  </main>
+
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-6 text-center text-xs text-light-on-surface-variant">
+    <p>Teach-Back · Active Learning Platform · UN SDG 4</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

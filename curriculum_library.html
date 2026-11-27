@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curriculum & Misconception Library — Teach-Back</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="js/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased flex flex-col min-h-screen selection:bg-light-primary/20 selection:text-light-primary">
+
+  <!-- Universal Header -->
+  <header class="sticky top-0 z-30 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl h-16 flex items-center justify-between gap-md">
+      <a href="teach_back_landing.html" class="flex items-center gap-sm shrink-0">
+        <span class="w-10 h-10 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[22px]">menu_book</span>
+        </span>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-lg text-on-mint-bg tracking-tight" data-i18n="brand">Teach-Back</span>
+          <span class="font-label text-[11px] text-light-on-surface-variant hidden sm:inline" data-i18n="nav_curriculum">Curriculum</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-md lg:gap-lg font-label text-label-lg text-light-on-surface-variant">
+        <a href="teach_back_landing.html" class="hover:text-light-primary transition-colors" data-i18n="nav_home">Home</a>
+        <a href="curriculum_library.html" class="text-light-primary font-semibold" data-i18n="nav_curriculum">Curriculum</a>
+        <a href="about_sdg.html" class="hover:text-light-primary transition-colors" data-i18n="nav_sdg">Mission & SDG 4</a>
+        <a href="student_dashboard.html" class="hover:text-light-primary transition-colors" data-i18n="nav_student">Student Portal</a>
+        <a href="teacher_dashboard.html" class="hover:text-light-primary transition-colors" data-i18n="nav_teacher">Teacher Portal</a>
+      </nav>
+
+      <div class="flex items-center gap-xs sm:gap-sm">
+        <button id="lowDataBtn" type="button" aria-pressed="false" class="inline-flex items-center gap-xs px-sm py-xs min-h-[40px] rounded-lg bg-light-surface-container-low border border-light-outline-variant font-label text-label-sm text-light-on-surface" title="Low-Data Mode">
+          <span class="material-symbols-outlined text-[18px] text-light-primary">data_saver_on</span>
+          <span class="hidden sm:inline" data-i18n="low_data">Low-Data</span>
+        </button>
+
+        <button id="langBtn" type="button" class="inline-flex items-center gap-xs px-sm py-xs min-h-[40px] rounded-lg bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-primary font-semibold">
+          <span class="material-symbols-outlined text-[16px]">translate</span>
+          <span id="langLabel">বাংলা</span>
+        </button>
+
+        <a href="topic_picker.html" class="inline-flex items-center gap-xs px-md py-xs min-h-[40px] rounded-lg bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-sm font-semibold shadow-xs">
+          <span data-i18n="nav_start">Start Teaching</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+
+        <button id="mobileMenuBtn" type="button" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-light-outline-variant text-light-on-surface">
+          <span class="material-symbols-outlined text-[24px]">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="hidden md:hidden border-t border-light-outline-variant bg-light-surface px-lg py-md flex flex-col gap-sm shadow-lg">
+      <a href="teach_back_landing.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_home">Home</a>
+      <a href="curriculum_library.html" class="py-sm font-label text-label-lg text-light-primary font-semibold" data-i18n="nav_curriculum">Curriculum & Misconceptions</a>
+      <a href="about_sdg.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_sdg">Mission & SDG 4 Impact</a>
+      <a href="student_dashboard.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_student">Student Portal</a>
+      <a href="teacher_dashboard.html" class="py-sm font-label text-label-lg text-light-on-surface hover:text-light-primary" data-i18n="nav_teacher">Teacher Portal</a>
+    </div>
+  </header>
+
+  <!-- Library Header -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-md sm:px-lg lg:px-xl py-12 flex flex-col gap-10">
+    
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-light-outline-variant">
+      <div class="flex flex-col gap-2 max-w-2xl text-left">
+        <span class="font-label text-xs uppercase tracking-wider text-light-primary font-bold">Bangladesh NCTB Curriculum Aligned</span>
+        <h1 class="font-headline text-3xl sm:text-4xl font-bold text-light-on-surface tracking-tight">
+          Misconception Encyclopedia
+        </h1>
+        <p class="font-body text-base text-light-on-surface-variant">
+          Explore what students in Bangladesh typically memorize vs the hidden misconceptions Rihin holds until taught clearly.
+        </p>
+      </div>
+
+      <a href="topic_picker.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-light-primary hover:bg-light-primary/90 text-light-on-primary font-label text-label-md font-semibold shadow-sm transition-transform active:scale-95 shrink-0">
+        <span class="material-symbols-outlined text-[20px]">school</span>
+        <span>Launch Simulator</span>
+      </a>
+    </div>
+
+    <!-- Cards Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      
+      <!-- Card 1: Photosynthesis -->
+      <article class="p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col justify-between gap-5 interactive-card">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-mint-bg text-light-primary font-label text-xs font-semibold">General Science · Class 7–9</span>
+            <span class="material-symbols-outlined text-light-primary text-[22px]">eco</span>
+          </div>
+          <h2 class="font-title text-xl font-bold text-light-on-surface">Photosynthesis</h2>
+
+          <div class="flex flex-col gap-2 pt-2 text-xs font-body">
+            <div class="p-3 rounded-xl bg-light-error-container/40 border border-light-error/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-on-error-container">❌ What Rihin Thinks:</span>
+              <p class="text-light-on-surface-variant">"Plants eat soil like food, and photosynthesis happens at night while resting."</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-mint-bg border border-light-primary/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-primary">💡 The Conceptual Reality:</span>
+              <p class="text-on-mint-bg">Roots drink water/minerals; leaves cook glucose with sunlight & breathe CO₂ through stomata.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="teaching_session.html?topic=photosynthesis&pers=curious" class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-primary font-label text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-light-outline-variant">
+          <span>Teach Rihin Photosynthesis</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </article>
+
+      <!-- Card 2: Quadratic Equations -->
+      <article class="p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col justify-between gap-5 interactive-card">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent font-label text-xs font-semibold">General Math · Class 9–10</span>
+            <span class="material-symbols-outlined text-accent text-[22px]">functions</span>
+          </div>
+          <h2 class="font-title text-xl font-bold text-light-on-surface">Quadratic Equations</h2>
+
+          <div class="flex flex-col gap-2 pt-2 text-xs font-body">
+            <div class="p-3 rounded-xl bg-light-error-container/40 border border-light-error/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-on-error-container">❌ What Rihin Thinks:</span>
+              <p class="text-light-on-surface-variant">"If ax² + bx + c = 0, I can just square root each term separately!"</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-accent-soft/50 border border-accent/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-accent">💡 The Conceptual Reality:</span>
+              <p class="text-on-accent-soft">Square roots don't distribute over addition. You must factor or complete the square; discriminant determines real vs complex roots.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="teaching_session.html?topic=quadratic&pers=stubborn" class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-primary font-label text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-light-outline-variant">
+          <span>Teach Rihin Quadratics</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </article>
+
+      <!-- Card 3: Newton's Laws -->
+      <article class="p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col justify-between gap-5 interactive-card">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-secondary font-label text-xs font-semibold">Physics · Class 9–11</span>
+            <span class="material-symbols-outlined text-light-secondary text-[22px]">rocket_launch</span>
+          </div>
+          <h2 class="font-title text-xl font-bold text-light-on-surface">Newton's Laws of Motion</h2>
+
+          <div class="flex flex-col gap-2 pt-2 text-xs font-body">
+            <div class="p-3 rounded-xl bg-light-error-container/40 border border-light-error/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-on-error-container">❌ What Rihin Thinks:</span>
+              <p class="text-light-on-surface-variant">"Action and reaction cancel out on the cart so it can never accelerate."</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-mint-bg border border-light-primary/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-primary">💡 The Conceptual Reality:</span>
+              <p class="text-on-mint-bg">Action and reaction act on TWO DIFFERENT bodies (horse vs cart, hooves vs ground), never on the same entity.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="teaching_session.html?topic=newton&pers=overconfident" class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-primary font-label text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-light-outline-variant">
+          <span>Teach Rihin Newton's Laws</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </article>
+
+      <!-- Card 4: Electric Circuits & Ohm's Law -->
+      <article class="p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col justify-between gap-5 interactive-card">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-xs font-semibold">Physics · Class 8–10</span>
+            <span class="material-symbols-outlined text-light-primary text-[22px]">bolt</span>
+          </div>
+          <h2 class="font-title text-xl font-bold text-light-on-surface">Electricity & Ohm's Law</h2>
+
+          <div class="flex flex-col gap-2 pt-2 text-xs font-body">
+            <div class="p-3 rounded-xl bg-light-error-container/40 border border-light-error/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-on-error-container">❌ What Rihin Thinks:</span>
+              <p class="text-light-on-surface-variant">"The battery 'uses up' current as electrons travel along the wire."</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-mint-bg border border-light-primary/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-primary">💡 The Conceptual Reality:</span>
+              <p class="text-on-mint-bg">Current (charge rate) is conserved everywhere in a single loop; it is energy/potential (voltage) that drops across resistors.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="teaching_session.html?topic=circuits&pers=curious" class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-primary font-label text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-light-outline-variant">
+          <span>Teach Rihin Electricity</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </article>
+
+      <!-- Card 5: Cell Division (Mitosis vs Meiosis) -->
+      <article class="p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col justify-between gap-5 interactive-card">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-mint-bg text-light-primary font-label text-xs font-semibold">Biology · Class 9–10</span>
+            <span class="material-symbols-outlined text-light-primary text-[22px]">biotech</span>
+          </div>
+          <h2 class="font-title text-xl font-bold text-light-on-surface">Mitosis & Meiosis</h2>
+
+          <div class="flex flex-col gap-2 pt-2 text-xs font-body">
+            <div class="p-3 rounded-xl bg-light-error-container/40 border border-light-error/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-on-error-container">❌ What Rihin Thinks:</span>
+              <p class="text-light-on-surface-variant">"All cells divide into 4 cells with half chromosomes, even skin cells!"</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-mint-bg border border-light-primary/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-primary">💡 The Conceptual Reality:</span>
+              <p class="text-on-mint-bg">Mitosis creates 2 identical diploid somatic cells for growth; Meiosis occurs exclusively in germ cells for gametes.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="topic_picker.html" class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-primary font-label text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-light-outline-variant">
+          <span>Select in Topic Picker</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </article>
+
+      <!-- Card 6: Bengali Grammar & Sandhi -->
+      <article class="p-6 rounded-3xl bg-light-surface-container-lowest border border-light-outline-variant shadow-xs flex flex-col justify-between gap-5 interactive-card">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-accent font-label text-xs font-semibold">Bangla 2nd Paper · Class 8–10</span>
+            <span class="material-symbols-outlined text-accent text-[22px]">translate</span>
+          </div>
+          <h2 class="font-title text-xl font-bold text-light-on-surface">সন্ধি ও সমাস (Grammar)</h2>
+
+          <div class="flex flex-col gap-2 pt-2 text-xs font-body">
+            <div class="p-3 rounded-xl bg-light-error-container/40 border border-light-error/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-light-on-error-container">❌ What Rihin Thinks:</span>
+              <p class="text-light-on-surface-variant">"সন্ধি এবং সমাস তো একই জিনিস—দুটোই শুধু শব্দ জোড়া লাগায়!"</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-accent-soft/50 border border-accent/20 flex flex-col gap-1">
+              <span class="font-label font-bold text-accent">💡 The Conceptual Reality:</span>
+              <p class="text-on-accent-soft">সন্ধি হলো দুটি ধ্বনির মিলন (সাউন্ডিং ব্লেন্ড), আর সমাস হলো একাধিক পদের একপদীকরণ (অর্থগত মেলবন্ধন)।</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="topic_picker.html" class="w-full min-h-[42px] px-4 py-2 rounded-xl bg-light-surface-container-low hover:bg-light-primary hover:text-light-on-primary text-light-primary font-label text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-light-outline-variant">
+          <span>Select in Topic Picker</span>
+          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </a>
+      </article>
+
+    </div>
+
+  </main>
+
+  <!-- Universal Footer -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-8 mt-auto">
+    <div class="max-w-7xl mx-auto px-md sm:px-lg lg:px-xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-light-on-surface-variant">
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-6 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[14px]">school</span>
+        </span>
+        <span class="font-bold text-light-on-surface">Teach-Back</span>
+        <span>· Active Learning Platform · UN SDG 4</span>
+      </div>
+
+      <div class="flex items-center gap-4 font-label">
+        <a href="teach_back_landing.html" class="hover:text-light-primary">Home</a>
+        <a href="about_sdg.html" class="hover:text-light-primary">Mission & SDG 4</a>
+        <a href="student_dashboard.html" class="hover:text-light-primary">Student Portal</a>
+        <a href="teacher_dashboard.html" class="hover:text-light-primary">Teacher Portal</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+</body>
+</html>
