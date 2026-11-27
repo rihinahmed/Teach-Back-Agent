@@ -1,0 +1,159 @@
+/* Teach-Back Main Stylesheet */
+@charset "UTF-8";
+
+/* Material Symbols alignment */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animations */
+@keyframes rihinBreathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035) translateY(-1px);
+  }
+}
+
+@keyframes celebratePop {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+}
+
+@keyframes micPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(224, 122, 31, 0.4);
+  }
+  50% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 10px rgba(224, 122, 31, 0);
+  }
+}
+
+@keyframes bubbleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes barGrow {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: var(--target-width, 100%);
+  }
+}
+
+@keyframes floatSoft {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Utility animation classes */
+.rihin-breathe {
+  animation: rihinBreathe 3s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.celebrate-ring {
+  animation: celebratePop 650ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.mic-active {
+  animation: micPulse 1.2s ease-in-out infinite;
+}
+
+.bubble-in {
+  animation: bubbleIn 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.float-soft {
+  animation: floatSoft 4s ease-in-out infinite;
+}
+
+/* Understanding Meter transitions */
+.meter-transition {
+  transition: width 500ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 300ms ease;
+}
+
+/* Low-Data Mode: strictly zero CPU overhead for low-end Bangladesh mobile phones */
+.low-data *,
+.low-data *::before,
+.low-data *::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  background-image: none !important;
+}
+
+.low-data .rihin-breathe,
+.low-data .float-soft,
+.low-data .mic-active {
+  animation: none !important;
+}
+
+/* Custom Scrollbar for chat and heatmaps */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 110, 79, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 110, 79, 0.45);
+}
+
+/* Interactive card hover states */
+.interactive-card {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.interactive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px -4px rgba(11, 110, 79, 0.08);
+}
+.low-data .interactive-card:hover {
+  transform: none;
+  box-shadow: none;
+}
