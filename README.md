@@ -328,8 +328,7 @@ Built for the **BRAC University Hackathon**.
 
 ## License
 
-Released under the [MIT License](LICENSE). Add a `LICENSE` file to your repository to match.
-
+Released under the [MIT License](LICENSE).
 ---
 
 *If you can explain it, you know it. Teach-Back: the best way to learn is to teach.*
